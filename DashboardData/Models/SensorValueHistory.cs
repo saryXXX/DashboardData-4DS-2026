@@ -4,6 +4,9 @@ namespace DashboardData.Models;
 
 public class SensorValueHistory
 {
+    internal double MeasuredValue;
+    internal DateTime Date;
+
     [Key]
     public int Id { get; set; }
 
