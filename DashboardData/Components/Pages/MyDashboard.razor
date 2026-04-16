@@ -1,4 +1,4 @@
-﻿@using DashboardData.Models
+@using DashboardData.Models
 @using DashboardData.Services
 @page "/dashboard"
 @rendermode InteractiveServer
@@ -43,7 +43,7 @@ else
 {
     <button class="btn btn-secondary " @onclick="LoadAll"><i class="bi bi-arrow-clockwise"></i> All Sensors</button>
     <button class="btn btn-warning " @onclick="LoadCritical"><i class="bi bi-exclamation-triangle"></i> Alertes (> 30.0)</button>
-    <a href="/edit-sensor" class="btn btn-success "> <i class="bi bi-plus"></i> New Sensor</a>
+    <a href="/edit-sensor" class="btn btn-success mb-3">+ Nouveau Capteur</a>
     <table class="table table-striped">
         <thead>
             <tr>
@@ -58,8 +58,8 @@ else
             {
                 <tr>
                     <td>
-                        <a href="/edit-sensor/@sensor.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
-                        <button class="btn btn-sm btn-outline-danger" @onclick="() => DeleteSensor(sensor.Id)"><i class="bi bi-trash"></i></button>
+                        <a href="/edit-sensor/@sensor.Id" class="btn btn-sm btn-outline-primary">Éditer</a>
+                        <button class="btn btn-sm btn-outline-danger" @onclick="() => DeleteSensor(sensor.Id)">Supprimer</button>
                     </td>
                     <td>@sensor.Name</td>
                     <td>@(sensor.Location?.Name ?? "Undefined")</td>

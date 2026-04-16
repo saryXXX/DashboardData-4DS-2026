@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace DashboardData.Models
 {
@@ -6,11 +6,11 @@ namespace DashboardData.Models
 
         [Key]
         public int Id { get; set; }
-        [StringLength(50, MinimumLength = 3, ErrorMessage = "Name must be between 3 and 50 characters.")]
+        [StringLength(50, MinimumLength = 3, ErrorMessage = "Le nom doit faire entre 3 et 50 caractères.")]
         public string Name { get; set; }
 
         public string Type { get; set; } = "Temperature";
-        [Range(-50.0, 150.0, ErrorMessage = "Value must be between -50.0 and 150.0.")]
+        [Range(-50.0, 150.0)]
         public double Value { get; set; }
 
         public DateTime LastUpdate { get; set; } = DateTime.Now;
@@ -19,7 +19,7 @@ namespace DashboardData.Models
         //====== Entity Framework Core relationships ======
 
         // Foreign key to Location (1-to-N): 1 sensor belongs to 1 location
-        [Range(1, int.MaxValue, ErrorMessage = "You must select a location.")]
+        [Range(1, int.MaxValue, ErrorMessage = "Veuillez sélectionner un lieu valide.")]
         public int LocationId { get; set; }  
         public Location Location { get; set; }
 

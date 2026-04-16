@@ -55,23 +55,22 @@ else
     [Parameter]
     public int? Id { get; set; }
 
-    private SensorData currentSensor;
+    private SensorData? currentSensor;
     private List<Location> Locations = new();
-    
-    
+
     protected override async Task OnInitializedAsync()
     {
-        // 1. Loading locations to fill the dropdown list
+        // 1. Chargement des lieux pour remplir la liste déroulante
         Locations = await SensorService.GetLocationsAsync();
 
-        // 2. Initializing the current sensor
+        // 2. Initialisation du capteur courant
         if (Id.HasValue)
         {
-            // Edit Mode: Fetch data from the database
+            // Mode Édition : On récupère les données de la base
             currentSensor = await SensorService.GetSensorByIdAsync(Id.Value);
         }
         
-        // Creation Mode (or if the provided ID is not found): instantiate an empty object
+        // Mode Création (ou si l'ID fourni est introuvable) : on instancie un objet vide
         if (currentSensor == null)
         {
             currentSensor = new SensorData();
@@ -80,27 +79,24 @@ else
 
     private async Task HandleValidSubmit()
     {
-        // This method is called ONLY if the form is valid
+        // Cette méthode n'est appelée QUE si le formulaire est valide
         if (Id.HasValue)
         {
-            // Update (UPDATE)
+            // Mise à jour (UPDATE)
             await SensorService.UpdateSensorAsync(currentSensor);
         }
         else
         {
-            // Add (INSERT)
-            // (Assuming AddSensorAsync is implemented in ISensorService)
+            // Ajout (INSERT)
             await SensorService.AddSensorAsync(currentSensor);
         }
         
-        // Redirect to Dashboard after success
+        // Redirection vers le Dashboard après succès
         NavigationManager.NavigateTo("/dashboard");
     }
 
     private async Task Cancel()
     {
-        // If we were editing an existing sensor, we must reload it to discard changes
-        await SensorService.ReloadSensorAsync(currentSensor);
         // Simply navigate back to the dashboard without saving
         NavigationManager.NavigateTo("/dashboard");
     }
