@@ -1,0 +1,17 @@
+@using DashboardData.Models
+
+<div class="card shadow-sm h-100">
+    <div class="card-body text-center">
+        <i class="bi bi-thermometer-half text-primary mb-3" style="font-size: 2rem;"></i>
+        <h5 class="card-title">@Sensor.Name</h5>
+        <h3 class="text-success my-2">@Sensor.Value</h3>
+        <p class="card-text text-muted">
+            <i class="bi bi-geo-alt"></i> @(Sensor.Location?.Name ?? "N/A")
+        </p>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public SensorData Sensor { get; set; }
+}
